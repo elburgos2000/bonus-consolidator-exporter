@@ -1,0 +1,20 @@
+const fs = require('fs');
+const content = fs.readFileSync('query_octubre_temporales.sql', 'utf8');
+
+console.log('1. Use Kestrel Telecom:', content.includes('USE Kestrel Telecom;'));
+console.log('2. Date range:', content.includes("@BeginPeriod DATE = '2026-10-01'"));
+console.log('3. Temp table drops:', content.includes('DROP TABLE IF EXISTS #TempHeadCount;'));
+console.log('4. HeadCount month:', content.includes("[Mes] = '2026M10'"));
+console.log('5. Ops_Member_1245 in HeadCount:', content.includes("'Ops_Member_1245'"));
+console.log('6. Ops_Member_1274 in HeadCount:', content.includes("'Ops_Member_1274'"));
+console.log('7. Ops_Member_1274 mapped to Ops_Member_979:', content.includes("[Acm] = 'Ops_Member_1274' AND [Coordinador] = 'Ops_Member_1287' THEN 'Ops_Member_979'"));
+console.log('8. 4 Vacation advisors:', content.includes("6027365, 6028235, 4354185, 4997468"));
+console.log('9. Ops_Member_1274 14 advisors in Adherencia:');
+const gianinaSample = [6392257, 5885834, 6144601, 5854916, 6325744, 5849232, 6069391, 6380618, 5974166, 6499322, 6502328, 6499290, 6365426, 6168564];
+const missing = gianinaSample.filter(id => !content.includes(String(id)));
+console.log('   Missing Gianina IDs:', missing);
+console.log('10. Total Adherencia rows:', (content.match(/\(\d+,\s*[\d.]+\)/g) || []).length);
+console.log('11. Total Improcedencia rows:', (content.match(/\(\d+,\s*'[^']+',\s*[\d.]+\)/g) || []).length);
+console.log('12. FCR colas:', content.includes('FCR_SIN_COLA_FACTURA_VDF') && content.includes('FCR7D_COLA_FACTURA_VDF') && content.includes('FCR_COLA_Soho_VDF') && content.includes('FCR_COLA_EASY_VDF') && content.includes('FCR_COLA_Logistica_VDF'));
+console.log('13. Sales KPIs:', content.includes('tbMovimientosOTColor') && content.includes('tbMassBlindajes') && content.includes('tbMassNetas'));
+console.log('14. Unpivot Sales KPIs:', content.includes('Ventas Amarillo x Igual a igual_VDF') && content.includes('Venta_TV Pack_VDF'));
